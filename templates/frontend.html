@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Users CRUD</title>
+</head>
+<body>
+  <h2>Add User</h2>
+
+  <input id="name" placeholder="Name" />
+  <input id="email" placeholder="Email" />
+  <button onclick="addUser()">Add</button>
+
+  <h2>Users</h2>
+  <ul id="userList"></ul>
+
+  <script>
+    function loadUsers() {
+      fetch("http://127.0.0.1:8000/api/users/")
+        .then(res => res.json())
+        .then(data => {
+          const list = document.getElementById("userList");
+          list.innerHTML = "";
+          data.forEach(u => {
+            const li = document.createElement("li");
+            li.textContent = u.name + " - " + u.email;
+            list.appendChild(li);
+          });
+        });
+    }
+
+    function addUser() {
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+
+      fetch("http://127.0.0.1:8000/api/users/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ name, email })
+      })
+      .then(() => loadUsers());
+    }
+
+    loadUsers();
+  </script>
+</body>
+</html>
